@@ -1,0 +1,59 @@
+.basket {
+  width: 100px;
+  height: 60px;
+  background-color: rgb(63, 16, 16);
+  position: absolute;
+  bottom: 10px;
+  left: 350px;
+  z-index: 2;
+}
+.zone_jeu {
+  width: 800px;
+  height: 500px;
+  background-color: rgb(217, 233, 239);
+  border: 2px solid;
+  position: relative;
+  overflow: hidden;
+}
+.object {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  top: 0;
+  z-index: 1;
+}
+.bonus_vie {
+  background-color: hotpink;
+}
+.bonus_temps {
+  background-color: gold;
+}
+.bon_1 {
+  background-color: blueviolet;
+}
+.bon_2 {
+  background-color: aqua;
+}
+.bon_3 {
+  background-color: aquamarine;
+}
+.mauvais_1 {
+  background-color: black;
+}
+.mauvais_2 {
+  background-color: rgb(58, 15, 15);
+}
+.game_over {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  border: 2px solid black;
+  padding: 15px 25px;
+  font-size: 20px;
+  font-weight: bold;
+  z-index: 3;
+  text-align: center;
+}
+
