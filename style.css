@@ -1,47 +1,94 @@
 .basket {
   width: 100px;
-  height: 60px;
+  height: 100px;
   background-color: rgb(63, 16, 16);
   position: absolute;
-  bottom: 10px;
-  left: 350px;
+  bottom: 20%;
+  left: 430px;
   z-index: 2;
+  background-color: transparent;
+  background-image: url("images/imagesbasket.png");
+  background-size: contain;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  border: none;
+  
 }
 .zone_jeu {
-  width: 800px;
-  height: 500px;
+  width: 960px;
+  height: 540px;
   background-color: rgb(217, 233, 239);
   border: 2px solid;
   position: relative;
   overflow: hidden;
+  background-image: url("images/imagesbg.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
 }
 .object {
-  width: 20px;
-  height: 20px;
+  width: 50px;
+  height: 55px;
   position: absolute;
   top: 0;
   z-index: 1;
 }
 .bonus_vie {
-  background-color: hotpink;
+  background-image: url("images/imagesbonus_vie.png");
+  background-color: transparent;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
 }
 .bonus_temps {
-  background-color: gold;
+  background-image: url("images/imagesbonus_temps.png");
+  background-color: transparent;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
 }
 .bon_1 {
-  background-color: blueviolet;
+  background-image: url("images/imagesbon_1.png");
+  background-color: transparent;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
 }
 .bon_2 {
-  background-color: aqua;
+  background-image: url("images/imagesbon_2.png");
+  background-color: transparent;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
 }
 .bon_3 {
-  background-color: aquamarine;
+  background-image: url("images/imagesbon_3.png");
+  background-color: transparent;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
 }
 .mauvais_1 {
-  background-color: black;
+  background-image: url("images/imagesmauvais_1.png");
+  background-color: transparent;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
 }
 .mauvais_2 {
-  background-color: rgb(58, 15, 15);
+  background-image: url("images/imagesmauvais_2.png");
+  background-color: transparent;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+
 }
 .game_over {
   position: absolute;
