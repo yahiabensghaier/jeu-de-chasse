@@ -12,7 +12,6 @@
   background-position: center bottom;
   background-repeat: no-repeat;
   border: none;
-  
 }
 .zone_jeu {
   width: 960px;
@@ -88,7 +87,6 @@
   background-position: center;
   background-repeat: no-repeat;
   border: none;
-
 }
 .game_over {
   position: absolute;
@@ -104,3 +102,123 @@
   text-align: center;
 }
 
+/* ===== Page ===== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(160deg, #14213d, #31206b 55%, #0f6e78) fixed;
+}
+.zone_jeu { box-sizing: content-box; margin: 0 auto 20px; border: 4px solid #ffd166; border-radius: 16px; }
+.game_over { color: #14213d; border: 4px solid #ffd166; border-radius: 16px; width: max-content; max-width: 90%; }
+
+/* ===== Écran d'accueil ===== */
+.accueil {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 15% 20%, #ff6b9d66 0 90px, transparent 200px),
+    radial-gradient(circle at 85% 75%, #2ee6c966 0 110px, transparent 260px),
+    linear-gradient(#14213d99, #14213dcc),
+    url("images/imagesbg.jpg") center / cover;
+}
+.carte {
+  width: min(620px, 100%);
+  padding: 28px;
+  border-radius: 28px;
+  background: #14213de6;
+  border: 3px solid #ffd166;
+  box-shadow: 0 20px 50px #0008;
+}
+h1 { margin: 0; font-size: clamp(36px, 8vw, 62px); font-weight: 800; color: #ffd166; text-shadow: 0 5px 0 #b5481f; }
+
+/* ===== Boutons ===== */
+button {
+  font: 800 18px "Baloo 2", system-ui, sans-serif;
+  padding: 8px 22px;
+  border: 0;
+  border-radius: 40px;
+  background: #ffd166;
+  color: #14213d;
+  box-shadow: 0 5px 0 #b5481f;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+button:active { transform: translateY(4px); box-shadow: 0 1px 0 #b5481f; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.top_bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; font-size: 20px; }
+.top_bar span { padding: 4px 16px; border-radius: 30px; background: #0006; }
+.commandes { display: flex; justify-content: center; gap: 12px; margin-bottom: 18px; }
+
+/* ===== Menus et écrans ===== */
+[hidden] { display: none !important; }
+
+.ecran_menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+.ecran_menu button {
+  width: 240px;
+  font-size: 24px;
+}
+
+.sous_titre {
+  margin: 12px 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.choix_niveaux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.btn_niveau {
+  flex: 1 1 150px;
+  padding: 12px;
+  border: 3px solid #ffffff40;
+  border-radius: 16px;
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+  font-size: 22px;
+  font-weight: 800;
+  transition: transform .15s, background .15s, color .15s;
+}
+.btn_niveau small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.btn_niveau:hover {
+  transform: translateY(-3px);
+  background: #2ee6c9;
+  border-color: #fff;
+  color: #14213d;
+}
+.btn_niveau:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn_info,
+.btn_retour {
+  background: #2ee6c9;
+  box-shadow: 0 5px 0 #148f7d;
+}
+.btn_info:active,
+.btn_retour:active {
+  box-shadow: 0 1px 0 #148f7d;
+}
+.ecran_info .btn_retour {
+  margin-top: 10px;
+}

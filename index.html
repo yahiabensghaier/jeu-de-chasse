@@ -4,24 +4,55 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jeu de Chasse</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <p class="top_bar">
-      Score: <span class="score">0</span> Temps: <span class="temps">60</span>s
-      Vies: <span class="vies">3</span>
-    </p>
-    <button class="btn_jouer">Jouer</button>
-    <button class="btn_pause">pause</button>
-    <button class="btn_recommencer">recommencer</button>
-    <button class="btn_quitter">quitter</button>
+    <main class="accueil">
+      <div class="carte">
+        <h1>Jeu de Chasse</h1>
 
-    <div class="zone_jeu">
-      <div class="basket"></div>
-      
-    </div>
+        <div class="ecran_menu">
+          <button class="btn_jouer_menu">Jouer</button>
+          <button class="btn_info">Info</button>
+        </div>
 
+        <div class="ecran_niveaux" hidden>
+          <p class="sous_titre">Choisissez la difficulté</p>
+          <div class="choix_niveaux">
+            <button class="btn_niveau" data-niveau="facile">Facile<small>Chute lente, peu de virus</small></button>
+            <button class="btn_niveau" data-niveau="moyen">Moyen<small>Plus rapide, plus de virus</small></button>
+            <button class="btn_niveau" data-niveau="difficile">Difficile<small>Très rapide, plein de virus</small></button>
+          </div>
+          <button class="btn_retour">Retour</button>
+        </div>
 
+        <div class="ecran_info" hidden>
+          <p class="sous_titre">Comment jouer</p>
+          <p>Déplacez la boîte avec les flèches <strong>←</strong> et <strong>→</strong>.</p>
+          <p>Attrapez les bons objets (<strong>+1 point</strong>) et évitez les virus (<strong>-1 vie</strong>).</p>
+          <p>Bonus : cœur (<strong>+1 vie</strong>, max 5) et chrono (<strong>+5 s</strong>).</p>
+          <button class="btn_retour">Retour</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="jeu" hidden>
+      <p class="top_bar">
+        <span>Score : <b class="score">0</b></span>
+        <span>Temps : <b class="temps">60</b> s</span>
+        <span>Vies : <b class="vies">3</b></span>
+        <span>Niveau : <b class="niveau">Facile</b></span>
+      </p>
+      <div class="commandes">
+        <button class="btn_pause">Pause</button>
+        <button class="btn_recommencer">Recommencer</button>
+        <button class="btn_quitter">Menu</button>
+      </div>
+      <div class="zone_jeu">
+        <div class="basket"></div>
+      </div>
+    </section>
 
     <script src="jquery-4.1.0.min.js"></script>
     <script src="script.js"></script>

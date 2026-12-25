@@ -1,7 +1,9 @@
 var basketX = 350;
 var speed = 20;
+
 $(document).on("keydown", function (e) {
-if (!isRunning || isPaused || gameOver) return;
+  if (!isRunning || isPaused || gameOver) return;
+  if (e.key.startsWith("Arrow")) e.preventDefault();
   if (e.key === "ArrowLeft") {
     basketX = basketX - speed;
   } else if (e.key === "ArrowRight") {
@@ -18,12 +20,16 @@ if (!isRunning || isPaused || gameOver) return;
   $(".basket").css("left", basketX + "px");
 });
 
-
-
-
-
-var fallSpeed = 2;
-var types = ["bon_1", "bon_2", "bon_3", "mauvais_1", "mauvais_2"];
+// Réglages : vitesse de chute, part de virus, délai entre deux objets (ms)
+var niveaux = {
+  facile:    { nom: "Facile",    vitesse: 2,   virus: 0.25, delaiMin: 700, delaiMax: 1400 },
+  moyen:     { nom: "Moyen",     vitesse: 3.5, virus: 0.40, delaiMin: 500, delaiMax: 1100 },
+  difficile: { nom: "Difficile", vitesse: 5,   virus: 0.55, delaiMin: 300, delaiMax: 750 }
+};
+var niveau = niveaux.facile;
+var fallSpeed = niveau.vitesse;
+var bons = ["bon_1", "bon_2", "bon_3"];
+var mauvais = ["mauvais_1", "mauvais_2"];
 
 var score = 0;
 var vies = 3;
@@ -35,7 +41,6 @@ var isPaused = false;
 var spawnTimeout;
 var countdownTimer;
 
-
 function spawnObject() {
   var chance = Math.random();
   var chosenType;
@@ -45,10 +50,9 @@ function spawnObject() {
   } else if (chance < 0.10) {
     chosenType = "bonus_temps";
   } else {
-    var randomIndex = Math.floor(Math.random() * types.length);
-    chosenType = types[randomIndex];
+    var liste = Math.random() < niveau.virus ? mauvais : bons;
+    chosenType = liste[Math.floor(Math.random() * liste.length)];
   }
-
 
   var newObj = $('<div class="object ' + chosenType + '"></div>');
   $(".zone_jeu").append(newObj);
@@ -89,33 +93,29 @@ function spawnObject() {
   var objY = 0;
   var fallTimer = setInterval(function () {
     if (gameOver || newObj.parent().length === 0) {
-  clearInterval(fallTimer);
-  return;
-}
-  
-  if (isPaused) return;
+      clearInterval(fallTimer);
+      return;
+    }
+
+    if (isPaused) return;
 
     objY = objY + fallSpeed;
     newObj.css("top", objY + "px");
-    var objLeft = randomX;
-    var objRight = randomX + objWidth;
-    var objTop = objY;
-    var objBottom = objY + objHeight;
+    var objCentre = randomX + objWidth / 2;
+    var objBas = objY + objHeight;
 
     var basketPos = $(".basket").position();
-    var rimHeight = 15;
-    var sidePadding = 5;
-
-    var basketLeft = basketPos.left + sidePadding;
-    var basketRight = basketPos.left + $(".basket").width() - sidePadding;
-    var basketTop = basketPos.top;
-    var basketBottom = basketTop + rimHeight;
+    var marge = -5;
+    var ouvertureGauche = basketPos.left + marge;
+    var ouvertureDroite = basketPos.left + $(".basket").width() - marge;
+    var ouvertureHaut = basketPos.top + 20;
+    var ouvertureBas = ouvertureHaut + 20;
 
     if (
-      objRight > basketLeft &&
-      objLeft < basketRight &&
-      objBottom > basketTop &&
-      objTop < basketBottom
+      objCentre > ouvertureGauche &&
+      objCentre < ouvertureDroite &&
+      objBas >= ouvertureHaut &&
+      objBas <= ouvertureBas
     ) {
       clearInterval(fallTimer);
       newObj.remove();
@@ -135,15 +135,14 @@ function spawnObject() {
         vies = vies - 1;
         $(".vies").text(vies);
         if (vies <= 0) {
-        vies = 0;
-        $(".vies").text(vies);
-        endGame("Perdu ! Plus de vies. Score : " + score);
+          vies = 0;
+          $(".vies").text(vies);
+          endGame("Perdu ! Plus de vies. Score : " + score);
+        }
       }
-      }
-      
+
       return;
     }
-
 
     if (objY > $(".zone_jeu").height()) {
       clearInterval(fallTimer);
@@ -151,7 +150,6 @@ function spawnObject() {
     }
   }, 20);
 }
-
 
 function endGame(message) {
   if (gameOver) return;
@@ -166,8 +164,8 @@ function endGame(message) {
 function scheduleNextSpawn() {
   if (gameOver) return;
 
-  var minDelay = 400;
-  var maxDelay = 1400;
+  var minDelay = niveau.delaiMin;
+  var maxDelay = niveau.delaiMax;
   var randomDelay =
     Math.floor(Math.random() * (maxDelay - minDelay + 1)) + minDelay;
 
@@ -179,110 +177,97 @@ function scheduleNextSpawn() {
   }, randomDelay);
 }
 
-
-
-$(".btn_jouer").on("click", function () {
-  if (isRunning || gameOver) return;
-  isRunning = true;
-
-  spawnObject();
-  scheduleNextSpawn();
-
-  countdownTimer = setInterval(function () {
-    if (document.hidden || isPaused || gameOver) return;
-
-    temps = temps - 1;
-    $(".temps").text(temps);
-
-    if (temps <= 0) {
-      temps = 0;
-      $(".temps").text(temps);
-      endGame("Temps écoulé ! Score : " + score);
-    }
-  }, 1000);
-});
-
-
-
-$(".btn_pause").on("click", function () {
-  if (!isRunning || gameOver) return;
-
-  isPaused = !isPaused;
-
-  if (isPaused) {
-    clearTimeout(spawnTimeout);
-    $(".btn_pause").text("Reprendre");
-  } else {
-    $(".btn_pause").text("pause");
-    scheduleNextSpawn();
-  }
-});
-
-
-
-$(".btn_recommencer").on("click", function () {
-  if (!isRunning && !gameOver) return;
-
-  clearInterval(countdownTimer);
-  clearTimeout(spawnTimeout);
-
-  gameOver = false;
-  isPaused = false;
-  isRunning = true;
-
-  score = 0;
-  vies = 3;
-  temps = 60;
-  basketX = 350;
-
-  $(".score").text(score);
-  $(".vies").text(vies);
-  $(".temps").text(temps);
-  $(".basket").css("left", basketX + "px");
-
-  $(".object").remove();
-  $(".game_over").remove();
-  $(".btn_pause").text("pause");
-
-  spawnObject();
-  scheduleNextSpawn();
-
-  countdownTimer = setInterval(function () {
-    if (document.hidden || isPaused || gameOver) return;
-
-    temps = temps - 1;
-    $(".temps").text(temps);
-
-    if (temps <= 0) {
-      temps = 0;
-      $(".temps").text(temps);
-      endGame("Temps écoulé ! Score : " + score);
-    }
-  }, 1000);
-});
-$(".btn_quitter").on("click", function () {
+function reinitialiser() {
   clearInterval(countdownTimer);
   clearTimeout(spawnTimeout);
 
   gameOver = false;
   isPaused = false;
   isRunning = false;
-
   score = 0;
   vies = 3;
   temps = 60;
-  basketX = 350;
 
   $(".score").text(score);
   $(".vies").text(vies);
   $(".temps").text(temps);
+  $(".object, .game_over").remove();
+  $(".btn_pause").text("Pause");
+}
+
+function demarrer() {
+  reinitialiser();
+  isRunning = true;
+  basketX = ($(".zone_jeu").width() - $(".basket").width()) / 2;
   $(".basket").css("left", basketX + "px");
 
-  $(".object").remove();
-  $(".game_over").remove();
-  $(".btn_pause").text("pause");
+  spawnObject();
+  scheduleNextSpawn();
+
+  countdownTimer = setInterval(function () {
+    if (document.hidden || isPaused || gameOver) return;
+
+    temps = temps - 1;
+    $(".temps").text(temps);
+
+    if (temps <= 0) {
+      endGame("Temps écoulé ! Score : " + score);
+    }
+  }, 1000);
+}
+
+function afficherEcran(nom) {
+  $(".ecran_menu, .ecran_niveaux, .ecran_info").prop("hidden", true);
+  $("." + nom).prop("hidden", false);
+}
+
+$(".btn_jouer_menu").on("click", function () {
+  afficherEcran("ecran_niveaux");
 });
 
+$(".btn_info").on("click", function () {
+  afficherEcran("ecran_info");
+});
 
+$(".btn_retour").on("click", function () {
+  afficherEcran("ecran_menu");
+});
 
+$(".btn_niveau").on("click", function () {
+  var cle = $(this).data("niveau");
+  if (!niveaux[cle]) return;
+  niveau = niveaux[cle];
+  fallSpeed = niveau.vitesse;
+  $(".niveau").text(niveau.nom);
+  $(".accueil").hide();
+  $(".jeu").prop("hidden", false);
+  this.blur();
+  demarrer();
+});
 
+$(".btn_pause").on("click", function () {
+  if (!isRunning || gameOver) return;
+
+  isPaused = !isPaused;
+  this.blur();
+
+  if (isPaused) {
+    clearTimeout(spawnTimeout);
+    $(this).text("Reprendre");
+  } else {
+    $(this).text("Pause");
+    scheduleNextSpawn();
+  }
+});
+
+$(".btn_recommencer").on("click", function () {
+  this.blur();
+  demarrer();
+});
+
+$(".btn_quitter").on("click", function () {
+  reinitialiser();
+  $(".jeu").prop("hidden", true);
+  afficherEcran("ecran_menu");
+  $(".accueil").show();
+});
